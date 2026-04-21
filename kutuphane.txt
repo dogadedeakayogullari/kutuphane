@@ -1,0 +1,49 @@
+– KÜTÜPHANE VERİTABANI SQL KODU
+
+CREATE DATABASE kutuphane;
+
+– OGRENCI CREATE TABLE ogrenci( id SERIAL PRIMARY KEY, ad VARCHAR(50)
+NOT NULL, soyad VARCHAR(50) NOT NULL, email VARCHAR(100) UNIQUE NOT
+NULL, bolum VARCHAR(100), kayit_tarihi TIMESTAMP DEFAULT
+CURRENT_TIMESTAMP );
+
+– GOREVLI CREATE TABLE gorevli( id SERIAL PRIMARY KEY, ad VARCHAR(50)
+NOT NULL, soyad VARCHAR(50) NOT NULL, pozisyon VARCHAR(50),
+ise_baslama_tarihi DATE );
+
+– KITAP CREATE TABLE kitap( id SERIAL PRIMARY KEY, ad VARCHAR(100) NOT
+NULL, yazar VARCHAR(100), yayinevi VARCHAR(100), yil INT, stok INT
+DEFAULT 1 );
+
+– ODUNC CREATE TABLE odunc( id SERIAL PRIMARY KEY, ogrenci_id INT NOT
+NULL, kitap_id INT NOT NULL, alis_tarihi DATE DEFAULT CURRENT_DATE,
+teslim_tarihi DATE, FOREIGN KEY (ogrenci_id) REFERENCES ogrenci(id),
+FOREIGN KEY (kitap_id) REFERENCES kitap(id) );
+
+– IADE CREATE TABLE iade( id SERIAL PRIMARY KEY, odunc_id INT UNIQUE,
+iade_tarihi DATE DEFAULT CURRENT_DATE, FOREIGN KEY (odunc_id) REFERENCES
+odunc(id) );
+
+– CEZA CREATE TABLE ceza( id SERIAL PRIMARY KEY, ogrenci_id INT, miktar
+DECIMAL(6,2), neden VARCHAR(200), FOREIGN KEY (ogrenci_id) REFERENCES
+ogrenci(id) );
+
+– INSERTLER INSERT INTO ogrenci(ad, soyad, email, bolum) VALUES
+(‘Ali’,‘Yilmaz’,‘ali@gmail.com’,‘Bilgisayar’),
+(‘Ayse’,‘Kara’,‘ayse@gmail.com’,‘Elektrik’),
+(‘Mehmet’,‘Demir’,‘mehmet@gmail.com’,‘Makine’),
+(‘Zeynep’,‘Celik’,‘zeynep@gmail.com’,‘Tip’),
+(‘Can’,‘Aydin’,‘can@gmail.com’,‘Matematik’);
+
+INSERT INTO gorevli(ad, soyad, pozisyon, ise_baslama_tarihi) VALUES
+(‘Ahmet’,‘Kaya’,‘Memur’,‘2020-01-01’),
+(‘Fatma’,‘Yildiz’,‘Mudür’,‘2018-05-10’),
+(‘Kemal’,‘Arslan’,‘Gorevli’,‘2019-07-20’),
+(‘Elif’,‘Sahin’,‘Memur’,‘2021-03-15’),
+(‘Burak’,‘Tas’,‘Teknik’,‘2022-06-01’);
+
+INSERT INTO kitap(ad, yazar, yayinevi, yil, stok) VALUES (‘Suç ve
+Ceza’,‘Dostoyevski’,‘Is Bankasi’,1866,3), (‘1984’,‘George
+Orwell’,‘Can’,1949,5), (‘Simyaci’,‘Paulo Coelho’,‘Can’,1988,4),
+(‘Sefiller’,‘Victor Hugo’,‘Is Bankasi’,1862,2), (‘Tutunamayanlar’,‘Oguz
+Atay’,‘Iletisim’,1971,3);
